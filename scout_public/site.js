@@ -117,3 +117,81 @@ setInterval(()=>{
   }
   setTimeout(()=>primeCard?.classList.remove('awake'),700);
 },5200);
+
+const gremlinChatLauncher=document.getElementById('gremlinChatLauncher');
+const gremlinChat=document.getElementById('gremlinChat');
+const gremlinChatClose=document.getElementById('gremlinChatClose');
+const gremlinChatForm=document.getElementById('gremlinChatForm');
+const gremlinChatInput=document.getElementById('gremlinChatInput');
+const gremlinChatLog=document.getElementById('gremlinChatLog');
+
+function addGremlinMessage(text,who='bot'){
+  if(!gremlinChatLog) return;
+  const m=document.createElement('div');
+  m.className='chat-msg '+who;
+  m.textContent=text;
+  gremlinChatLog.appendChild(m);
+  gremlinChatLog.scrollTop=gremlinChatLog.scrollHeight;
+}
+
+function gremlinReply(q){
+  const x=q.toLowerCase();
+  if(x.includes('privacy')||x.includes('private')||x.includes('secure')){
+    return 'Scout is being built private-by-default: explicit permissions, separated user data, revocable connections, and no raw secrets exposed in this public demo.';
+  }
+  if(x.includes('foundry')){
+    return 'Scout Foundry is where people shape their Scout: name, form, voice, tone, roles, language, memory preference, and exactly what it is allowed to access.';
+  }
+  if(x.includes('market')||x.includes('stock')||x.includes('money')){
+    return 'Scout Markets starts with plain-English learning, watchlists, and simulated paper portfolios. Real-money trading is intentionally off in this version.';
+  }
+  if(x.includes('law')||x.includes('legal')){
+    return 'Scout can help organize evidence, research sources, build timelines, and draft. It does not pretend to be a licensed lawyer.';
+  }
+  if(x.includes('health')||x.includes('medical')){
+    return 'Scout can help organize and explain health information, but it does not pretend to be a doctor or make autonomous treatment decisions.';
+  }
+  if(x.includes('access')||x.includes('disability')||x.includes('ada')){
+    return 'Scout Access is the accessibility layer: plain language, slower pacing, one-step workflows, captions, reduced motion controls, and cognitive accessibility.';
+  }
+  if(x.includes('language')||x.includes('spanish')||x.includes('global')){
+    return 'Scout is designed for multilingual use, with separate UI, answer, voice, and translation preferences while preserving originals.';
+  }
+  if(x.includes('coffee')||x.includes('gremlin')){
+    return 'I am a highly trained caffeine containment specialist. My credentials are mostly stains on a coffee mug.';
+  }
+  if(x.includes('scout one')||x.includes('what is scout')||x.includes('what does scout')){
+    return 'Scout One is being built as one private AI identity across evidence, life, work, health, markets, creativity, accessibility, and connected tools—with permission controls at the center.';
+  }
+  if(x.includes('price')||x.includes('cost')){
+    return 'Pricing is still pre-launch. The plan is a free entry level plus paid personal, pro, executive, and business tiers.';
+  }
+  return 'I can explain Scout One, Foundry, privacy, Markets, Access, languages, law/health boundaries, pricing, or—most importantly—coffee. 😝';
+}
+
+function openGremlinChat(){
+  gremlinChat?.classList.add('open');
+  gremlinChat?.setAttribute('aria-hidden','false');
+  setTimeout(()=>gremlinChatInput?.focus(),100);
+}
+function closeGremlinChat(){
+  gremlinChat?.classList.remove('open');
+  gremlinChat?.setAttribute('aria-hidden','true');
+}
+gremlinChatLauncher?.addEventListener('click',openGremlinChat);
+gremlinChatClose?.addEventListener('click',closeGremlinChat);
+
+document.querySelectorAll('.gremlin-quick button').forEach(b=>b.addEventListener('click',()=>{
+  const q=b.dataset.q||b.textContent;
+  addGremlinMessage(q,'user');
+  setTimeout(()=>addGremlinMessage(gremlinReply(q),'bot'),250);
+}));
+
+gremlinChatForm?.addEventListener('submit',e=>{
+  e.preventDefault();
+  const q=(gremlinChatInput?.value||'').trim();
+  if(!q) return;
+  addGremlinMessage(q,'user');
+  gremlinChatInput.value='';
+  setTimeout(()=>addGremlinMessage(gremlinReply(q),'bot'),300);
+});
