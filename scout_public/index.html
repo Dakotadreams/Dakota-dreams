@@ -7,7 +7,7 @@
 <title>Scout One — Your life. Your proof. Your AI.</title>
 <meta name="description" content="Scout One is a private intelligence system designed to remember what matters, prove what happened, and help you act.">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/site.css?v=9">
+<link rel="stylesheet" href="/site.css?v=10">
 </head>
 <body data-premium="true">
 <canvas id="stars"></canvas>
@@ -185,6 +185,33 @@
 </section>
 </main>
 
+<button class="gremlin-chat-launcher" id="gremlinChatLauncher" type="button" aria-label="Chat with Scout Gremlin">
+  <span class="mini-gremlin-face"><i></i></span>
+  <span>CHAT</span>
+</button>
+
+<section class="gremlin-chat" id="gremlinChat" aria-label="Scout Gremlin chat" aria-hidden="true">
+  <header>
+    <div class="chat-gremlin-icon"><span></span></div>
+    <div><b>SCOUT GREMLIN</b><small>Public-site guide · demo</small></div>
+    <button id="gremlinChatClose" type="button" aria-label="Close chat">×</button>
+  </header>
+  <div class="gremlin-chat-log" id="gremlinChatLog">
+    <div class="chat-msg bot">Hey 😝 I’m the caffeinated site gremlin. Ask me what Scout does, how privacy works, what Foundry is, or why I need this much coffee.</div>
+  </div>
+  <div class="gremlin-quick">
+    <button type="button" data-q="What is Scout One?">What is Scout?</button>
+    <button type="button" data-q="What is Scout Foundry?">Foundry</button>
+    <button type="button" data-q="Is Scout private?">Privacy</button>
+    <button type="button" data-q="Why so much coffee?">Coffee ☕</button>
+  </div>
+  <form id="gremlinChatForm">
+    <input id="gremlinChatInput" autocomplete="off" maxlength="240" placeholder="Ask the gremlin…" aria-label="Ask the Scout Gremlin">
+    <button type="submit">Send</button>
+  </form>
+  <p class="gremlin-chat-note">Demo guide only. Don’t enter private, legal, medical, financial, password, or account information here.</p>
+</section>
+
 <div class="gremlin-dock" id="gremlinDock" aria-live="polite">
   <button class="gremlin-close" id="gremlinClose" type="button" aria-label="Close gremlin">×</button>
   <div class="gremlin" aria-hidden="true">
@@ -207,6 +234,6 @@
   <div><b>SCOUT ONE</b><span>© 2026 Dakota Dreams On Us LLC</span></div>
   <nav><a href="/trust.html">Trust</a><a href="/prelaunch-privacy.html">Privacy</a><a href="/prelaunch-terms.html">Pre-launch terms</a></nav>
 </footer>
-<script src="/site.js?v=9"></script>
+<script src="/site.js?v=10"></script>
 </body>
 </html>
