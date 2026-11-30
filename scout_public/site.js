@@ -74,3 +74,46 @@ document.getElementById('betaForm')?.addEventListener('submit',e=>{
   if(btn){btn.textContent='Beta list connection coming next';btn.disabled=true}
   setTimeout(()=>{if(btn){btn.textContent='Join Scout beta';btn.disabled=false}},2200);
 });
+
+const motionToggle=document.getElementById('motionToggle');
+const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+const savedMotion=localStorage.getItem('scout-motion');
+
+function setScoutMotion(on){
+  document.body.classList.toggle('force-motion',on);
+  document.body.classList.toggle('motion-manual-off',!on);
+  if(motionToggle){
+    motionToggle.classList.toggle('on',on);
+    motionToggle.textContent=on?'MOTION ON':'MOTION OFF';
+  }
+  localStorage.setItem('scout-motion',on?'on':'off');
+}
+
+if(savedMotion==='on'){
+  setScoutMotion(true);
+}else if(savedMotion==='off'){
+  setScoutMotion(false);
+}else if(reduceMotion.matches){
+  document.body.classList.remove('force-motion');
+  if(motionToggle){motionToggle.textContent='MOTION OFF · TAP ON';motionToggle.classList.remove('on')}
+}else{
+  setScoutMotion(true);
+}
+
+motionToggle?.addEventListener('click',()=>{
+  const nowOn=document.body.classList.contains('force-motion') || (!reduceMotion.matches && !document.body.classList.contains('motion-manual-off'));
+  setScoutMotion(!nowOn);
+});
+
+/* More visible automatic Scout behavior */
+let scoutBeat=0;
+setInterval(()=>{
+  if(!document.body.classList.contains('force-motion') && reduceMotion.matches) return;
+  scoutBeat++;
+  primeCard?.classList.add('awake');
+  if(dogStatus){
+    const auto=['SCOUT PRIME · ONLINE','GLOBAL SCAN · ACTIVE','SOURCE GRID · READY','OWNER CONTROL · LOCKED'];
+    dogStatus.textContent=auto[scoutBeat%auto.length];
+  }
+  setTimeout(()=>primeCard?.classList.remove('awake'),700);
+},5200);
