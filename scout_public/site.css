@@ -56,3 +56,67 @@ body[data-premium="true"] .hero-copy h1 em:after{content:"";position:absolute;le
 @keyframes heroSweep{50%{transform:scaleX(1);opacity:.9}}
 @media(max-width:700px){.gremlin-dock{right:12px;bottom:12px;padding-left:112px}.gremlin{transform:scale(.88);transform-origin:left bottom}.velocity-track{animation-duration:18s}}
 @media(prefers-reduced-motion:reduce){.velocity-track,.gremlin,.hero-copy h1 em:after{animation:none!important}.gremlin-dock{transition:none}}
+
+/* Motion v9 */
+.motion-toggle{margin-top:14px;border:1px solid rgba(71,169,255,.45);background:linear-gradient(135deg,rgba(14,39,74,.9),rgba(6,11,22,.9));color:#8fd6ff;border-radius:999px;padding:9px 13px;font-size:10px;font-weight:900;letter-spacing:.12em;cursor:pointer;box-shadow:0 0 18px rgba(42,149,255,.12)}
+.motion-toggle.on{color:#fff0ac;border-color:rgba(239,198,83,.62);box-shadow:0 0 24px rgba(239,198,83,.18)}
+.sigil{animation:sigilPulse 2.4s ease-in-out infinite}
+@keyframes sigilPulse{50%{transform:scale(1.08);box-shadow:0 0 35px rgba(239,198,83,.38)}}
+
+.dog-globe{animation:globeFloat 4s ease-in-out infinite,globeGlow 3s ease-in-out infinite}
+@keyframes globeFloat{50%{transform:translateY(-8px) scale(1.025)}}
+@keyframes globeGlow{50%{box-shadow:0 0 105px rgba(23,125,255,.48),0 0 75px rgba(239,198,83,.22),inset 0 0 55px rgba(255,214,92,.1)}}
+.continent{animation:continentFlicker 2.2s ease-in-out infinite alternate}
+@keyframes continentFlicker{to{filter:drop-shadow(0 0 18px rgba(255,192,51,.95));opacity:1}}
+.scout-prime-dog{animation:dogAlive 3.2s ease-in-out infinite}
+@keyframes dogAlive{0%,100%{transform:translateY(0) rotate(0deg) scale(1)}25%{transform:translateY(-8px) rotate(-.6deg) scale(1.012)}50%{transform:translateY(-3px) rotate(.8deg) scale(1.022)}75%{transform:translateY(-10px) rotate(-.3deg) scale(1.014)}}
+.dog-body{animation:dogHeadMotion 4.3s ease-in-out infinite;transform-origin:50% 68%}
+@keyframes dogHeadMotion{0%,100%{transform:rotate(0)}30%{transform:rotate(-1.8deg) translateY(-2px)}62%{transform:rotate(1.6deg) translateY(1px)}}
+.paw-button{animation:pawBeacon 1.8s ease-in-out infinite}
+@keyframes pawBeacon{50%{transform:scale(1.13);box-shadow:0 0 58px rgba(44,151,255,.62),0 0 34px rgba(239,198,83,.25)}}
+.dog-status{animation:statusFlash 2s steps(2,end) infinite}
+@keyframes statusFlash{50%{color:#fff0ac;border-color:rgba(239,198,83,.5)}}
+.prime-card:after{content:"";position:absolute;inset:-35%;background:conic-gradient(from 0deg,transparent 0 68%,rgba(42,149,255,.08) 72%,rgba(239,198,83,.11) 76%,transparent 81%);animation:scannerSweep 8s linear infinite;pointer-events:none}
+@keyframes scannerSweep{to{transform:rotate(360deg)}}
+.velocity-track{animation-duration:12s}
+.hero-copy h1{animation:titleFloat 4s ease-in-out infinite}
+@keyframes titleFloat{50%{transform:translateY(-5px)}}
+.orbit-map{animation-duration:24s}
+.p{animation:planetPulse 2.6s ease-in-out infinite}
+.p:nth-child(even){animation-delay:.8s}
+@keyframes planetPulse{50%{transform:scale(1.09);box-shadow:0 0 24px rgba(71,169,255,.18)}}
+.gremlin-eye span{animation:gremlinBlink 3.3s ease-in-out infinite}
+@keyframes gremlinBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+
+/* Respect accessibility by default, but allow explicit user override */
+@media(prefers-reduced-motion:reduce){
+  body:not(.force-motion) .sigil,
+  body:not(.force-motion) .dog-globe,
+  body:not(.force-motion) .continent,
+  body:not(.force-motion) .scout-prime-dog,
+  body:not(.force-motion) .dog-body,
+  body:not(.force-motion) .paw-button,
+  body:not(.force-motion) .dog-status,
+  body:not(.force-motion) .prime-card:after,
+  body:not(.force-motion) .velocity-track,
+  body:not(.force-motion) .hero-copy h1,
+  body:not(.force-motion) .orbit-map,
+  body:not(.force-motion) .p,
+  body:not(.force-motion) .gremlin,
+  body:not(.force-motion) .gremlin-eye span,
+  body:not(.force-motion) .hero-copy h1 em:after{animation:none!important}
+}
+body.force-motion .sigil{animation:sigilPulse 2.4s ease-in-out infinite!important}
+body.force-motion .dog-globe{animation:globeFloat 4s ease-in-out infinite,globeGlow 3s ease-in-out infinite!important}
+body.force-motion .continent{animation:continentFlicker 2.2s ease-in-out infinite alternate!important}
+body.force-motion .scout-prime-dog{animation:dogAlive 3.2s ease-in-out infinite!important}
+body.force-motion .dog-body{animation:dogHeadMotion 4.3s ease-in-out infinite!important}
+body.force-motion .paw-button{animation:pawBeacon 1.8s ease-in-out infinite!important}
+body.force-motion .dog-status{animation:statusFlash 2s steps(2,end) infinite!important}
+body.force-motion .prime-card:after{animation:scannerSweep 8s linear infinite!important}
+body.force-motion .velocity-track{animation:velocityMove 12s linear infinite!important}
+body.force-motion .hero-copy h1{animation:titleFloat 4s ease-in-out infinite!important}
+body.force-motion .orbit-map{animation:slowspin 24s linear infinite!important}
+body.force-motion .p{animation:planetPulse 2.6s ease-in-out infinite!important}
+body.force-motion .gremlin{animation:gremlinBob 1.8s ease-in-out infinite!important}
+body.force-motion .gremlin-eye span{animation:gremlinBlink 3.3s ease-in-out infinite!important}
