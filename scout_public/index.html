@@ -35,19 +35,66 @@
     <div class="micro">Pre-launch alpha · No real-money trading · No autonomous high-impact decisions</div>
   </div>
 
-  <div class="prime-card">
-    <div class="prime">
-      <div class="halo h1"></div>
-      <div class="halo h2"></div>
-      <div class="head"><i class="eye e1"></i><i class="eye e2"></i></div>
-      <div class="neck"></div>
-      <div class="torso"><div class="core"><span>S</span></div></div>
+  <div class="prime-card" id="primeCard">
+    <div class="dog-stage">
+      <div class="dog-orbit orbit-a"></div>
+      <div class="dog-orbit orbit-b"></div>
+      <div class="dog-globe"><span class="continent c-na"></span><span class="continent c-sa"></span></div>
+      <svg id="scoutPrime" class="scout-prime-dog" viewBox="0 0 420 460" role="img" aria-label="Scout Prime German Shepherd avatar">
+        <defs>
+          <linearGradient id="furTan" x1="0" x2="1"><stop offset="0" stop-color="#70401d"/><stop offset=".38" stop-color="#d5954a"/><stop offset=".72" stop-color="#f0b866"/><stop offset="1" stop-color="#6d3418"/></linearGradient>
+          <linearGradient id="furDark" x1="0" x2="1"><stop offset="0" stop-color="#050507"/><stop offset=".5" stop-color="#25272c"/><stop offset="1" stop-color="#08090b"/></linearGradient>
+          <linearGradient id="armor" x1="0" x2="1"><stop offset="0" stop-color="#0c1019"/><stop offset=".5" stop-color="#202a3b"/><stop offset="1" stop-color="#06080d"/></linearGradient>
+          <radialGradient id="eyeAmber"><stop offset="0" stop-color="#fff6bd"/><stop offset=".22" stop-color="#ffd45a"/><stop offset=".65" stop-color="#d58216"/><stop offset="1" stop-color="#4c2100"/></radialGradient>
+          <filter id="dogGlow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <g class="dog-body">
+          <path d="M105 150 L132 43 L181 145 Z" fill="url(#furDark)" stroke="#d59843" stroke-width="5"/>
+          <path d="M238 145 L287 43 L315 150 Z" fill="url(#furDark)" stroke="#d59843" stroke-width="5"/>
+          <path d="M125 148 Q154 86 210 83 Q266 87 295 148 L283 285 Q252 347 210 356 Q168 347 137 285 Z" fill="url(#furTan)" stroke="#2c170d" stroke-width="6"/>
+          <path d="M144 147 Q170 95 210 92 Q250 95 276 147 Q250 125 210 126 Q170 125 144 147 Z" fill="url(#furDark)"/>
+          <path d="M153 168 Q173 148 196 168 Q174 190 153 168 Z" fill="url(#eyeAmber)" filter="url(#dogGlow)"/>
+          <path d="M224 168 Q247 148 267 168 Q246 190 224 168 Z" fill="url(#eyeAmber)" filter="url(#dogGlow)"/>
+          <path class="dog-muzzle" d="M158 221 Q210 187 262 221 L248 297 Q210 326 172 297 Z" fill="#181a1e"/>
+          <ellipse cx="210" cy="224" rx="37" ry="24" fill="#040506" stroke="#353941" stroke-width="4"/>
+          <path class="dog-mouth" d="M180 270 Q210 291 240 270" fill="none" stroke="#bd7741" stroke-width="6" stroke-linecap="round"/>
+          <path d="M105 302 Q210 384 315 302 L300 410 Q210 448 120 410 Z" fill="url(#furTan)"/>
+          <path d="M85 333 Q210 392 335 333 L314 411 Q210 449 106 411 Z" fill="url(#armor)" stroke="#d59b3d" stroke-width="5"/>
+          <path d="M124 342 Q210 378 296 342" fill="none" stroke="#168dff" stroke-width="8" filter="url(#dogGlow)"/>
+          <g class="dog-badge" transform="translate(210 363)">
+            <path d="M0 -42 L38 -20 L32 28 L0 49 L-32 28 L-38 -20 Z" fill="#08111f" stroke="#efc653" stroke-width="5"/>
+            <circle cx="0" cy="4" r="23" fill="#0b6fdb" opacity=".35"/>
+            <circle cx="-14" cy="-8" r="6" fill="#61c6ff"/>
+            <circle cx="0" cy="-14" r="6" fill="#61c6ff"/>
+            <circle cx="14" cy="-8" r="6" fill="#61c6ff"/>
+            <path d="M-18 14 Q0 -4 18 14 Q12 30 0 30 Q-12 30 -18 14 Z" fill="#61c6ff"/>
+            <path d="M0 -34 L4 -3 L31 0 L4 3 L0 36 L-4 3 L-31 0 L-4 -3 Z" fill="#efc653" filter="url(#dogGlow)"/>
+          </g>
+          <rect x="132" y="322" width="72" height="25" rx="8" fill="#08090c" stroke="#efc653" stroke-width="3"/>
+          <text x="168" y="340" text-anchor="middle" fill="#fff0ac" font-size="15" font-family="Arial, sans-serif" font-weight="700">SCOUT</text>
+        </g>
+      </svg>
+      <button class="paw-button" id="pawButton" type="button" aria-label="Wake Scout Prime">🐾</button>
+      <div class="dog-status" id="dogStatus">SCOUT PRIME · ONLINE</div>
     </div>
-    <span class="prime-label">SCOUT PRIME</span>
-    <p>Default Scout identity</p>
+    <span class="prime-label">MEET SCOUT PRIME</span>
+    <p>Tap the paw. Scout wakes up.</p>
   </div>
 </section>
 
+<section id="meet-scout" class="section meet-scout">
+  <div>
+    <p class="eyebrow">THE FACE OF SCOUT ONE</p>
+    <h2>Smart enough to work.<br>Grounded enough to trust.</h2>
+    <p class="lead">Scout Prime is the default German Shepherd identity: alert, loyal, protective of your permissions, and built to stay close to the source instead of making things up.</p>
+  </div>
+  <div class="scout-traits">
+    <div><b>WATCH</b><span>Monitors what you authorize—not your whole life.</span></div>
+    <div><b>VERIFY</b><span>Connects important claims back to evidence and sources.</span></div>
+    <div><b>ACT</b><span>Suggests, drafts, or acts only at the permission level you choose.</span></div>
+    <div><b>PROTECT</b><span>Private-by-default controls, recovery, audit trails and safety boundaries.</span></div>
+  </div>
+</section>
 <section id="what" class="section">
   <p class="eyebrow">NOT ANOTHER CHAT TAB</p>
   <h2>One Scout across the messy parts of real life.</h2>
