@@ -1,0 +1,42 @@
+services:
+  - type: web
+    name: scout-one-public
+    runtime: static
+    repo: https://github.com/Dakotadreams/Dakota-dreams
+    branch: scoutone-public-site
+    buildCommand: echo "Scout One public site"
+    staticPublishPath: scout_public
+    autoDeployTrigger: commit
+    domains:
+      - scoutone.com
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: no-referrer
+
+  - type: web
+    name: scout-one-waitlist-api
+    runtime: python
+    plan: free
+    region: ohio
+    repo: https://github.com/Dakotadreams/Dakota-dreams
+    branch: scoutone-public-site
+    buildCommand: pip install -r scout_waitlist/requirements.txt
+    startCommand: gunicorn --chdir scout_waitlist app:app
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: scout-one-waitlist
+          property: connectionString
+      - key: ALLOWED_ORIGIN
+        value: https://scoutone.com
+      - key: UNSUB_SECRET
+        generateValue: true
