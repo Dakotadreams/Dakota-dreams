@@ -143,7 +143,19 @@ function gremlinReply(q){
     return 'Scout Foundry is where people shape their Scout: name, form, voice, tone, roles, language, memory preference, and exactly what it is allowed to access.';
   }
   if(x.includes('market')||x.includes('stock')||x.includes('money')){
-    return 'Scout Markets starts with plain-English learning, watchlists, and simulated paper portfolios. Real-money trading is intentionally off in this version.';
+    return 'Scout Markets starts with plain-English learning, watchlists, risk explanations, and simulated paper portfolios. Real-money trading is intentionally off in this version.';
+  }
+  if(x.includes('business')||x.includes('company')||x.includes('team')){
+    return 'Scout Business is for projects, documents, analytics, meetings, workflows, customers, and operating intelligence—with team permissions and audit controls planned for business tiers.';
+  }
+  if(x.includes('creator')||x.includes('book')||x.includes('website')||x.includes('publish')){
+    return 'Scout Creator is the making-things world: books, websites, branding, publishing, media planning, and production workflows that keep creative context together.';
+  }
+  if(x.includes('learn')||x.includes('school')||x.includes('study')||x.includes('tutor')){
+    return 'Scout Learning adapts explanations, pacing, study structure, language, and accessibility so people can learn in the way that actually works for them.';
+  }
+  if(x.includes('device')||x.includes('robot')||x.includes('body')){
+    return 'Scout is being designed body-independent: phone, desktop, connected devices, and later robotics through revocable device identities and a separate physical-safety controller.';
   }
   if(x.includes('law')||x.includes('legal')){
     return 'Scout can help organize evidence, research sources, build timelines, and draft. It does not pretend to be a licensed lawyer.';
@@ -194,4 +206,8 @@ gremlinChatForm?.addEventListener('submit',e=>{
   addGremlinMessage(q,'user');
   gremlinChatInput.value='';
   setTimeout(()=>addGremlinMessage(gremlinReply(q),'bot'),300);
+});
+
+document.querySelectorAll('.module-card').forEach((card,i)=>{
+  card.style.transitionDelay=(i%3)*70+'ms';
 });
