@@ -29,7 +29,7 @@
     <h1>Your life.<br>Your proof.<br><em>Your Scout.</em></h1>
     <p class="lead">Scout One is being built as a private intelligence layer that remembers what matters, traces important answers back to sources, and helps you act without giving up control.</p>
     <div class="actions">
-      <a class="primary" href="#waitlist">Join the private beta</a>
+      <a class="primary" href="#compare">Try a document comparison</a>
       <a class="secondary" href="#what">See what Scout does</a>
     </div>
     <div class="micro">Pre-launch alpha · No real-money trading · No autonomous high-impact decisions</div><button class="motion-toggle" id="motionToggle" type="button">MOTION ON</button>
@@ -82,6 +82,45 @@
   </div>
 </section>
 
+<section id="compare" class="section" aria-labelledby="compareTitle">
+  <p class="eyebrow">SCOUT EVIDENCE</p>
+  <h2 id="compareTitle">Compare two versions</h2>
+  <p>Edit either sample to see what changed. The comparison runs on this device.</p>
+  <div class="form">
+    <label>Original text<textarea id="originalText" rows="3" maxlength="12000">The appointment is Monday at 9 AM.</textarea></label>
+    <label>Updated text<textarea id="updatedText" rows="3" maxlength="12000">The appointment is Thursday at 2 PM.</textarea></label>
+    <div aria-live="polite" aria-atomic="true" id="comparisonResult" style="white-space:pre-wrap;overflow-wrap:anywhere"></div>
+  </div>
+</section>
+<script>
+(() => {
+function changedPassages(first, second) {
+  const before = first.match(/\s+|[\p{L}\p{N}_]+|[^\s]/gu) || [];
+  const after = second.match(/\s+|[\p{L}\p{N}_]+|[^\s]/gu) || [];
+  let start = 0;
+  while (start < before.length && start < after.length && before[start] === after[start]) start++;
+  let endBefore = before.length;
+  let endAfter = after.length;
+  while (endBefore > start && endAfter > start && before[endBefore - 1] === after[endAfter - 1]) {
+    endBefore--;
+    endAfter--;
+  }
+  return [before.slice(start, endBefore).join(''), after.slice(start, endAfter).join('')];
+}
+  const original = document.getElementById('originalText');
+  const updated = document.getElementById('updatedText');
+  const result = document.getElementById('comparisonResult');
+  function compare() {
+    const [was, now] = changedPassages(original.value, updated.value);
+    if (!original.value && !updated.value) result.textContent = 'Enter some text to compare.';
+    else if (!was && !now) result.textContent = 'Both versions match.';
+    else result.textContent = 'Changed passage\nOriginal: ' + (was || '(nothing here)') + '\nUpdated: ' + (now || '(nothing here)');
+  }
+  original.addEventListener('input', compare);
+  updated.addEventListener('input', compare);
+  compare();
+})();
+</script>
 <section id="meet-scout" class="section meet-scout">
   <div>
     <p class="eyebrow">THE FACE OF SCOUT ONE</p>
